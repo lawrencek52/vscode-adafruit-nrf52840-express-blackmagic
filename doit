@@ -1,0 +1,25 @@
+# you need to set things up before running this script.
+# 1) install zephyr, and checkout v4.1.0
+#    cd ~/zephyrproject/zephyr
+#    git checkout v4.1.0
+#    west update
+# 2) install the zephyr sdk in ~/.local/zephyr-sdk-0.17.0
+#    beware later versions of the sdk do not work with v4.1.0
+# 3) add some enviroment variables at the bottom of your ~/.bashrc
+#    export PATH=$PATH:~/.local/bin:~/go/bin:~/.cargo/bin:~/.nrfutil/bin
+#    export ZEPHYR_SDK_INSTALL_DIR=$HOME/.local/zephyr-sdk-0.17.0
+#    export ZEPHYR_BASE=~/zephyrproject/zephyr
+#    export BOARD=adafruit_feather_nrf52840
+#    export DEVICE=nRF52840_xxAA
+#    export RUNNER=blackmagicprobe
+#    source ~/zephyrproject/.venv/bin/activate
+# 4) you can change the --runner below if you are not using a blackmagic probe
+# 5) you can connect a serial to USB converter (or use the one build into
+#    the blackmagic probe) then connect with:
+#    tio /dev/ttyACM0
+# 6) vscode needs the environmental variables from step 3). I have tried to
+#    setup vscode so you don't need to edit it when changing processors or boards.
+#
+set -e
+west build -b $BOARD --sysbuild
+west flash --runner $RUNNER --skip-rebuild
